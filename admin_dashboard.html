@@ -1,0 +1,32 @@
+<?php
+// admin_dashboadr.php
+session_start();
+// Login করার সময় $_SESSION['isAdmin']=true সেট হবে
+
+if (empty($_SESSION['isAdmin'])) {
+    header("Location: admin.php");
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin dashboard</title>
+</head>
+<body>
+  <h1>Admin dashboard</h1>
+
+  <!-- ব্লাড ইউনিট এডিট করার লিঙ্ক -->
+  <a href="edit_blood.php">
+    Edit blood unit
+  </a> <!-- এখানে edit_blood.php লোড হবে -->
+
+  <br><br>
+
+  <!-- ডোনেশন রেকর্ড দেখার লিঙ্ক -->
+  <a href="view_donations.php">
+    Donation Record
+  </a> <!-- এখানে view_donations.php লোড হবে -->
+</body>
+</html>
